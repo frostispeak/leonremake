@@ -170,7 +170,7 @@ function Init() {
       >
         <WidgetWrapper noPadding>
           <List>
-            <ListHeader>Leon is getting ready...</ListHeader>
+            <ListHeader>Pilot is getting ready...</ListHeader>
             <Item status={statusMap.clientCoreServerHandshake}>
               Client and core server handshaked
             </Item>

@@ -131,12 +131,12 @@ table {
 }
 
 :root {
-  --black-color: #000;
-  --light-black-color: #222426;
-  --white-color: #fff;
-  --grey-color: #323739;
-  --blue-color: #1c75db;
-  --pink-color: #ed297a;
+  --black-color: #f3f8ff;
+  --light-black-color: #dce9fa;
+  --white-color: #0f2a4f;
+  --grey-color: #8ba9cc;
+  --blue-color: #1a73e8;
+  --pink-color: #4b9dff;
 
   .settingup {
     --a-loader-size-md: 20px !important;
@@ -236,7 +236,7 @@ textarea::-webkit-scrollbar {
   width: 6px;
 }
 textarea::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(26, 115, 232, 0.35);
   border-radius: 12px;
 }
 
@@ -605,4 +605,54 @@ textarea::-webkit-scrollbar-thumb {
 
 .shell-message .clickable-url {
   color: var(--blue-color);
+}
+
+
+#assistant-name {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue-color);
+}
+
+#pilot-controls {
+  margin: 14px 0;
+  padding: 12px;
+  border: 1px solid rgba(26, 115, 232, 0.25);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.75);
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.control-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.control-field label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--blue-color);
+}
+
+#pilot-controls select,
+#device-control-button {
+  border: 1px solid rgba(26, 115, 232, 0.35);
+  border-radius: 8px;
+  background: #fff;
+  color: #1c3e70;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+}
+
+#device-control-button {
+  grid-column: 1 / -1;
+  cursor: pointer;
+  background: linear-gradient(90deg, #d5e6ff 0%, #edf5ff 100%);
+  font-weight: 700;
 }

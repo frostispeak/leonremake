@@ -23,6 +23,8 @@ export default class Client {
     this._ttsAudioContext = null
     this._isLeonGeneratingAnswer = false
     this._isVoiceModeEnabled = false
+    this._selectedPersonality = 'helpful'
+    this._selectedVoice = 'neutral'
     // this._ttsAudioContextes = {}
   }
 
@@ -48,7 +50,7 @@ export default class Client {
     if (window.leonConfigInfo.llm.enabled) {
       const moodContainer = document.querySelector('#mood')
 
-      moodContainer.textContent = `Leon's mood: ${mood.emoji}`
+      moodContainer.textContent = `Pilot's mood: ${mood.emoji}`
       moodContainer.setAttribute('title', mood.type)
     }
   }
@@ -100,6 +102,24 @@ export default class Client {
   init() {
     this.chatbot.init()
     this.voiceEnergy.init()
+
+    const personalitySelect = document.querySelector('#personality-select')
+    const voiceSelect = document.querySelector('#voice-select')
+    const deviceControlButton = document.querySelector('#device-control-button')
+
+    personalitySelect?.addEventListener('change', (event) => {
+      this._selectedPersonality = event.target.value
+    })
+
+    voiceSelect?.addEventListener('change', (event) => {
+      this._selectedVoice = event.target.value
+    })
+
+    deviceControlButton?.addEventListener('click', () => {
+      this._input.value =
+        'Control one local device in Windows (brightness, volume, Wi-Fi, Bluetooth, media playback, or app launch) and explain each confirmation step before making changes.'
+      this.send('utterance')
+    })
 
     this.socket.on('connect', () => {
       this.socket.emit('init', this.client)
@@ -389,11 +409,15 @@ export default class Client {
     }
 
     if (this._input.value !== '') {
+      const rawInput = this._input.value.trim()
+      const assistantContext = `[Pilot Persona: ${this._selectedPersonality}; Voice: ${this._selectedVoice}; Platform: Windows desktop app]`
+      const value = `${assistantContext} ${rawInput}`
+
       this.socket.emit(keyword, {
         client: this.client,
-        value: this._input.value.trim()
+        value
       })
-      this.chatbot.sendTo('leon', this._input.value)
+      this.chatbot.sendTo('leon', rawInput)
 
       this._suggestions.forEach((suggestion) => {
         // Remove all event listeners of the suggestion
